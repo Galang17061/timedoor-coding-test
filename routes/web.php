@@ -23,6 +23,7 @@ Route::get('/', function () {
 
 // Books routes
 Route::get('/books', [BookController::class, 'index'])->name('books.index');
+Route::get('/books/{id}', [BookController::class, 'show'])->name('books.show');
 
 // Authors routes
 Route::get('/authors/top', [AuthorController::class, 'topAuthors'])->name('authors.top');

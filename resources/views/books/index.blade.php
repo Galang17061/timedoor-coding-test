@@ -23,14 +23,14 @@
 
                     <div class="form-group">
                         <label for="search">Search books</label>
-                        <div style="position: relative;">
+                        <div class="search-input">
                             <input class="form-control" type="text" name="search" id="search" value="{{ $search ?? '' }}" 
                                 placeholder="Search by book title or author name">
-                            <i class="fas fa-search" style="position: absolute; right: 12px; top: 12px; color: var(--text-light);"></i>
+                            <i class="fas fa-search"></i>
                         </div>
                     </div>
 
-                    <div class="form-group" style="flex-grow: 0;">
+                    <div class="form-group search-button">
                         <label>&nbsp;</label>
                         <button type="submit" class="btn btn-primary">
                             <i class="fas fa-search"></i> Search
@@ -55,7 +55,11 @@
                         @forelse($books as $index => $book)
                             <tr>
                                 <td>{{ $books->firstItem() + $index }}</td>
-                                <td>{{ $book->name }}</td>
+                                <td>
+                                    <a href="{{ route('books.show', $book->id) }}" class="book-link">
+                                        {{ $book->name }}
+                                    </a>
+                                </td>
                                 <td>
                                     <span class="badge badge-primary">{{ $book->category->name }}</span>
                                 </td>
@@ -76,7 +80,7 @@
                                                 }
                                             @endphp
                                         </span>
-                                        <span style="margin-left: 8px;">{{ $book->average_rating }}</span>
+                                        <span class="rating-value">{{ $book->average_rating }}</span>
                                     </div>
                                 </td>
                                 <td>
@@ -85,8 +89,8 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" style="text-align: center; padding: 2rem;">
-                                    <i class="fas fa-book" style="font-size: 2rem; color: var(--gray-300); margin-bottom: 1rem; display: block;"></i>
+                                <td colspan="6" class="empty-state">
+                                    <i class="fas fa-book"></i>
                                     No books found matching your criteria
                                 </td>
                             </tr>

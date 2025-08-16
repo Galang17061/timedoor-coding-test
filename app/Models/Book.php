@@ -10,7 +10,7 @@ class Book extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'author_id', 'category_id'];
+    protected $fillable = ['name', 'author_id', 'category_id', 'description'];
 
     public function author()
     {

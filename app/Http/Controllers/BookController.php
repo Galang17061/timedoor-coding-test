@@ -31,4 +31,13 @@ class BookController extends BaseController
         
         return view('books.index', compact('books', 'search', 'limit', 'listSizes'));
     }
+    
+    public function show($id)
+    {
+        $book = Book::with(['author', 'category', 'ratings'])->findOrFail($id);
+        $book->average_rating = $book->getAverageRatingAttribute();
+        $book->voter_count = $book->getVoterCountAttribute();
+        
+        return view('books.detail.show', compact('book'));
+    }
 }

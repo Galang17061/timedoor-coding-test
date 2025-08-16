@@ -2,6 +2,14 @@
 
 @section('title', 'Rate a Book')
 
+@section('scripts')
+<script>
+    // Define the URL for fetching books
+    var ratingsGetBooksUrl = "{{ route('ratings.getBooks') }}";
+</script>
+<script src="{{ asset('js/ratings.js') }}"></script>
+@endsection
+
 @section('content')
     <div class="card">
         <div class="card-header">
@@ -11,14 +19,14 @@
 
         <div class="card-body">
             @if(session('success'))
-                <div class="alert alert-success" style="background-color: #d1fae5; color: #065f46; padding: 1rem; border-radius: var(--radius); margin-bottom: 1.5rem; border-left: 4px solid #10b981;">
+                <div class="alert alert-success">
                     <i class="fas fa-check-circle"></i> {{ session('success') }}
                 </div>
             @endif
             
             @if ($errors->any())
-                <div class="alert alert-danger" style="background-color: #fee2e2; color: #991b1b; padding: 1rem; border-radius: var(--radius); margin-bottom: 1.5rem; border-left: 4px solid #ef4444;">
-                    <ul style="list-style-type: none; padding-left: 0;">
+                <div class="alert alert-danger">
+                    <ul>
                         @foreach ($errors->all() as $error)
                             <li><i class="fas fa-exclamation-circle"></i> {{ $error }}</li>
                         @endforeach
@@ -39,7 +47,7 @@
                             <option value="{{ $author->id }}">{{ $author->name }}</option>
                         @endforeach
                     </select>
-                    <small style="display: block; margin-top: 0.5rem; color: var(--text-light);">
+                    <small class="form-text">
                         <i class="fas fa-info-circle"></i> Select the author of the book you want to rate
                     </small>
                 </div>
@@ -51,7 +59,7 @@
                     <select class="form-control" name="book_id" id="book_id" disabled required>
                         <option value="">-- Select a Book --</option>
                     </select>
-                    <small style="display: block; margin-top: 0.5rem; color: var(--text-light);" id="book-info">
+                    <small class="form-text" id="book-info">
                         <i class="fas fa-info-circle"></i> First select an author to see their books
                     </small>
                 </div>
@@ -60,14 +68,14 @@
                     <label for="rating">
                         <i class="fas fa-star"></i> Your Rating
                     </label>
-                    <div class="rating-selector" style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="rating-selector">
                         <select class="form-control" name="rating" id="rating" style="max-width: 200px;" required>
                             <option value="">-- Select Rating --</option>
                             @foreach($ratings as $rating)
                                 <option value="{{ $rating }}">{{ $rating }}</option>
                             @endforeach
                         </select>
-                        <div class="rating-stars" style="font-size: 1.5rem; color: var(--accent);">
+                        <div class="rating-stars">
                             <!-- Stars will be filled via JavaScript -->
                             <i class="far fa-star" data-rating="1"></i>
                             <i class="far fa-star" data-rating="2"></i>
@@ -81,12 +89,12 @@
                             <i class="far fa-star" data-rating="10"></i>
                         </div>
                     </div>
-                    <small style="display: block; margin-top: 0.5rem; color: var(--text-light);">
+                    <small class="form-text">
                         <i class="fas fa-info-circle"></i> Rate the book from 1 (poor) to 10 (excellent)
                     </small>
                 </div>
 
-                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                <div class="form-actions">
                     <button type="submit" class="btn btn-primary">
                         <i class="fas fa-paper-plane"></i> Submit Rating
                     </button>

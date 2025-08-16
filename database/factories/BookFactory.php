@@ -17,6 +17,7 @@ class BookFactory extends Factory
             'name' => $this->faker->sentence(3),
             'author_id' => Author::factory(),
             'category_id' => Category::factory(),
+            'description' => $this->faker->paragraphs(3, true),
         ];
     }
 }
